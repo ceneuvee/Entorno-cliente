@@ -1,5 +1,5 @@
 'use strict'
 
-import {dosNumeros} from '../funciones/dosNumeros.js'
+import { dosNumeros } from "./biblioteca.js"
 
-dosNumeros(5,3)
+dosNumeros(5,4);

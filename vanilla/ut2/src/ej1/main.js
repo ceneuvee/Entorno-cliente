@@ -1,15 +1,10 @@
-'use strict'
+"use strict";
 
-import { imc } from '../funciones/imc.js'
+import { calcularIMC } from "./biblioteca.js";
 
-let alturaM = 1.80
-let masaM = 80
-let alturaJ = 1.65
-let masaJ = 70
+const masaM = 80; const masaJ = 90;
+const alturaM = 80; const alturaJ = 190;
 
-let imcMarcos = imc(masaM,alturaM)
-let imcJuan = imc(masaJ,alturaJ)
+let mayorIMC = calcularIMC(masaM,alturaM) > calcularIMC(masaJ,alturaJ);
 
-let marcosEsMayor = imcMarcos > imcJuan
-
-console.log("Tiene Marcos un IMC mayor que Juan? " + marcosEsMayor)
+console.log(`¿Tiene Marcos un IMC mayor que el de Juan?: ${mayorIMC}`);
