@@ -1,5 +1,5 @@
 'use strict'
 
-import {facturas} from "./biblioteca.js"
+import { calculadora } from "../biblioteca/ej6/calculadora.js";
 
-console.log(facturas("balón",25,21));
+calculadora(5,2,"/");
