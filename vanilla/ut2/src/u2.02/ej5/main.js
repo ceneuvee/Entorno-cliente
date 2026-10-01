@@ -1,5 +1,5 @@
 'use strict'
 
-import {facturas} from "./biblioteca.js"
+import { mediaAritmetica,mostrarMedia } from "../biblioteca/ej5/mediaAritmetica.js"
 
-console.log(facturas("balón",25,21));
+mostrarMedia(mediaAritmetica(1,2,3,4,5,6,7,8));
