@@ -2,25 +2,22 @@
 
 const sumar = (...numeros) => {
 
-    if (comprobar(numeros)){
-
-        return numeros.reduce((a,b) => {
-
-            return a+b;
-
-        } )
-
-    }
+    numeros.reduce((a,b)=>{
+        return a+b;
+    }, 0);
 
 }
 
 const comprobar = (numeros = []) => {
 
-    if (numeros.every( (numero) => { 
-            return !(isNaN(numero))
-        }) && numeros.length >=2){
+    if (numeros.every( (numero) => 
+        { isNaN(numero)}) && numeros.length >=2){
 
         return numeros;
+
+    } else {
+
+        console.log("error");
 
     }
 
