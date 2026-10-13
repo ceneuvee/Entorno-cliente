@@ -1,13 +1,5 @@
 "use strict";
 
-const calculadoraPropinas = (arrayFacturas=[]) => {
-
-    let arrayPropinas = calculadoraPropinas(arrayFacturas);
-
-    return calcularCantidadesFinales(arrayPropinas, arrayFacturas);
-
-}
-
 const calcularPropinas = (arrayFacturas) => {
 
     let porcentajeSuma = 1;
@@ -15,7 +7,7 @@ const calcularPropinas = (arrayFacturas) => {
     return arrayFacturas.map( (n) => {
 
         if (n<50) porcentajeSuma = 0.20;
-        if (n>50 && n<200) porcentajeSuma = 0.15;
+        if (n>=50 && n<=200) porcentajeSuma = 0.15;
         if (n>200) porcentajeSuma = 0.10;
 
         return n*porcentajeSuma;
@@ -26,16 +18,12 @@ const calcularPropinas = (arrayFacturas) => {
 
 const calcularCantidadesFinales = (arrayPropinas, arrayFacturas) => {
 
-    return arrayPropinas.map( (p) => {
+    return arrayPropinas.map( (n,i) => {
 
-        return arrayFacturas.map( (f) => {
-
-            return p+f;
-
-        } )
+        return n+(arrayFacturas[i]); 
 
     } )
 
 }
 
-export {calculadoraPropinas};
+export {calcularPropinas, calcularCantidadesFinales};

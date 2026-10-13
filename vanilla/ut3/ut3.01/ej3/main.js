@@ -1,9 +1,11 @@
 "use strict";
 
-import { calculadoraPropinas } from "./biblioteca.js";
+import { calcularCantidadesFinales, calcularPropinas } from "./biblioteca.js";
 
 let valorFacturas = [124, 48, 268];
+let propinas = calcularPropinas(valorFacturas);
+let cantidadesFinales = calcularCantidadesFinales(propinas,valorFacturas);
 
 //usar función propinas
 
-console.log(calculadoraPropinas(valorFacturas));
+console.log(cantidadesFinales);
