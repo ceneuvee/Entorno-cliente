@@ -1,26 +1,47 @@
 "use strict";
 
-const sumar = (...numeros) => {
+import { calcularLetrasDNI } from "../ej3/biblioteca.js";
 
-    numeros.reduce((a,b)=>{
-        return a+b;
-    }, 0);
+const obtenerLetras = (arrayDNI=[]) => {
 
-}
+    return arrayDNI.map((n)=>{
 
-const comprobar = (numeros = []) => {
+        return calcularLetrasDNI(n);
 
-    if (numeros.every( (numero) => 
-        { isNaN(numero)}) && numeros.length >=2){
-
-        return numeros;
-
-    } else {
-
-        console.log("error");
-
-    }
+    })
 
 }
 
-export {sumar};
+//123123123
+//A
+const arrayDNICompleto = (arrayDNI,arrayLetras) => {
+
+    return arrayDNI.map((v,i,a)=>{
+
+        return `${v}${arrayLetras[i]}`
+
+    })
+
+}
+
+const calcularListaDNI = (arrayDNI, letra) => {
+
+    return arrayDNI.map((n="")=>{
+
+        return n.includes(letra) ?? n;
+
+    })
+
+}
+
+const imprimirDNI = (arrayDNI) => {
+
+    arrayDNI.map((n)=>{
+
+        console.log(n);
+
+    })
+
+}
+
+export {obtenerLetras, calcularListaDNI, arrayDNICompleto, imprimirDNI};

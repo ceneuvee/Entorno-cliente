@@ -1,5 +1,7 @@
 "use strict";
 
-import { calcular,sumarArrays,generarArrayNAleatorios,imprimirArray } from "./biblioteca.js";
+import { calcularFecha } from "./biblioteca.js";
 
-calcular(generarArrayNAleatorios, sumarArrays, imprimirArray);
+setTimeout( ()=> {
+    console.log(calcularFecha())}
+    , 3000);

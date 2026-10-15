@@ -1,5 +1,10 @@
 "use strict";
 
-import { sumar } from "./biblioteca.js";
+import { pedirDNI } from "../ej3/biblioteca.js";
+import { arrayDNICompleto, calcularListaDNI, obtenerLetras, imprimirDNI } from "./biblioteca.js";
 
-console.log(sumar(1,2,3,"xd"));
+let listaDNINumero = pedirDNI();
+
+let listaDNIs = arrayDNICompleto(listaDNINumero, obtenerLetras());
+
+imprimirDNI(calcularListaDNI(listaDNIs));
