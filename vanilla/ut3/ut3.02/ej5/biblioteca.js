@@ -1,47 +1,21 @@
 "use strict";
 
+//Esta función solo calcula la letra un DNI.
 import { calcularLetrasDNI } from "../ej3/biblioteca.js";
 
-const obtenerLetras = (arrayDNI=[]) => {
+const calcularDNIintervalo = (letra) => {
 
-    return arrayDNI.map((n)=>{
+    let contador = 0;
+    for (let i=48357001;i<=48360000;i++){
+        let letraDNI = calcularLetrasDNI(i);
+        if (letraDNI === letra){ 
 
-        return calcularLetrasDNI(n);
+            console.log(`${i}${letraDNI}`);
+            contador++            
 
-    })
-
-}
-
-//123123123
-//A
-const arrayDNICompleto = (arrayDNI,arrayLetras) => {
-
-    return arrayDNI.map((v,i,a)=>{
-
-        return `${v}${arrayLetras[i]}`
-
-    })
+        }
+    }
 
 }
 
-const calcularListaDNI = (arrayDNI, letra) => {
-
-    return arrayDNI.map((n="")=>{
-
-        return n.includes(letra) ?? n;
-
-    })
-
-}
-
-const imprimirDNI = (arrayDNI) => {
-
-    arrayDNI.map((n)=>{
-
-        console.log(n);
-
-    })
-
-}
-
-export {obtenerLetras, calcularListaDNI, arrayDNICompleto, imprimirDNI};
+export {calcularDNIintervalo};

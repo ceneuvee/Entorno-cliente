@@ -1,42 +1,52 @@
 "use strict";
 
-const imprimirTablas = (numero, funcion) => {
+const comprobarNPrimo = (n) => {
 
-    let digitos = [0,1,2,3,4,5,6,7,8,9,10];
+    if (n <= 1) {
+    return false;
+    }
+    for (let i = 2; i <= Math.sqrt(n); i++) {
+        if (n % i === 0) {
+            return false;
+        }
+    }
+    return true; 
 
-    console.log(`La tabla del ${numero} es: `);
-
-    recorrerNumero(numero).map((n1)=>{
-
-        digitos.map((n2)=>{
-
-            console.log(`${n2} : ${funcion(n1,n2)}`);
-
-        } )
-
-    })
 }
 
-//Devuelve array
-const recorrerNumero = (numero) => {
+const comprobarNPalindromo = (n) => {
 
+    const str = n.toString();
+    const strInvertido = str.split('').reverse().join('');
+    return str === strInvertido;
+
+}
+
+const comprobadorNumeros = () => {
     let arrayNumeros = [];
-
-    let auxiliar = 0;
-
-    for (let i=numero;i>=2;i--){
-
-        arrayNumeros[numero-i] = i;
+    let acumulador = 0;
+    for (let i=0;i<=100000;i++){
         
+        if (comprobarNPalindromo(i) && comprobarNPrimo(i)){
+            arrayNumeros[acumulador] = i;
+            acumulador++;
+
+        }
+
     }
 
     return arrayNumeros;
+
+} 
+
+const imprimirArray = (array=[]) => {
+
+    array.map((n)=>{
+
+        console.log(n);
+
+    })
+
 }
 
-const multiplicar = (a,b) => {
-
-    return a*b;
-
-}
-
-export {imprimirTablas, multiplicar};
+export {comprobadorNumeros, imprimirArray};

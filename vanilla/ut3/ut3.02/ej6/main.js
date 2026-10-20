@@ -1,5 +1,5 @@
 "use strict";
 
-import { imprimirTablas, multiplicar } from "./biblioteca.js";
+import { comprobadorNumeros, imprimirArray} from "./biblioteca.js";
 
-imprimirTablas(5,multiplicar);
+imprimirArray(comprobadorNumeros());
