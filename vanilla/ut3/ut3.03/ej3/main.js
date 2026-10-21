@@ -1,5 +1,10 @@
 "use strict";
 
-import { pedirDNI,calcularLetraDNI } from "./biblioteca.js";
+import { discente } from "../ej2/main.js";
+import { curso } from "../ej1/main.js";
+import { recorredorDeObjetos } from "../ej1/biblioteca.js";
 
-pedirDNI();
+curso.matricular(discente);
+curso.matricular(discente);
+recorredorDeObjetos(curso);
+console.log(curso);

@@ -10,8 +10,13 @@ const curso = {
 
     descripcion: "aquí la descripción del curso",
 
-    alumnos: [1,2,3], // array vacío con los alumnos del curso.
+    alumnos: [],
 
+    matricular : function(alumno){
+
+      this.alumnos[this.alumnos.length] = alumno;
+
+    }
   };
 
-recorredorDeObjetos(curso);
+export {curso};
