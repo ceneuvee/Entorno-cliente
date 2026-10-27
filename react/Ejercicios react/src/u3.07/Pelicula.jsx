@@ -1,25 +1,21 @@
 import React from "react";
-import Elenco from "./Elenco";
+import Actores from "./Actores.jsx";
 
-const Pelicula = ({titulo,cartel,resumen,listaElenco}) => {
-
+const Pelicula = ({listaPeliculas}) => {
     return (
-
-        <>
-        
-            <div>
-
-                <h2>{titulo}</h2><br/>
-                <img src={cartel} alt="imgPortada" />
-                <p>{resumen}</p>
-                <Elenco listaElenco={listaElenco}/>
-
-            </div>
-            <br />
-
-        </>
-
-    )
+    <div>
+        {listaPeliculas.map((v,i)=>{
+           return ( 
+           <>
+                <h3>{v.nombre}</h3>
+                <img src={v.cartelera} alt="imagenPeli" width="200px" />
+                <p>{v.resumen}</p>
+                <Actores listaActores={v.actores} />
+            </>
+           );
+        })}
+    </div>
+    );
 
 }
 
