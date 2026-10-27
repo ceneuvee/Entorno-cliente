@@ -7,19 +7,9 @@ const Listado = () => {
     const listaInicial = [];
     const [lista, setListado] = useState(listaInicial);
 
-    const mostarLista = (array=[]) => {
-
-        array.map((n)=>{
-
-
-
-        })
-
-    }
-
     const generar = () => {
 
-        setListado([...listado,generarNAleatorio(lista)]);
+        setListado([...lista,generarNAleatorio(lista)]);
 
     }
 
@@ -35,14 +25,14 @@ const Listado = () => {
         
             <div>
 
-                <Boton nombre={Generar} funcion={generar} ></Boton>
-                <Boton nombre={Eliminar} funcion={eliminar}></Boton>
+                <Boton nombre="Generar" funcion={generar} ></Boton>
+                <Boton nombre="Eliminar" funcion={eliminar}></Boton>
 
                 <ul>
 
-                    {lista.map((n)=>{
+                    {lista.map((v,i,a)=>{
 
-                        <li>Numero: {n}</li>
+                         return <li key={i}>Numero: {v}</li>
 
                     })}
 
@@ -55,3 +45,5 @@ const Listado = () => {
     )
 
 }
+
+export default Listado;
