@@ -2,14 +2,9 @@
 
 const calcularFecha = () => {
 
-    let fecha = new Date();
+    const fecha = new Date();
 
-    let dia = fecha.getDate();
-    let mes = fecha.getMonth();
-    let ano = fecha.getFullYear();
-    let hora = fecha.getHours();
-
-    return `${dia} de ${mes+1} de ${ano}`;
+    console.log(`${fecha.getDate()}, de ${fecha.getMonth()+1} de ${fecha.getFullYear()}`);
 
 }
 

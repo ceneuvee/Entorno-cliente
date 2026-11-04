@@ -3,5 +3,5 @@
 import { calcularFecha } from "./biblioteca.js";
 
 setTimeout( ()=> {
-    console.log(calcularFecha())}
+    calcularFecha()}
     , 3000);

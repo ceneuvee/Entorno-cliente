@@ -21,7 +21,7 @@ const Peliculas = () => {
         "nota": 8,
         "actores": [
           {
-            "nombre": "Marlon Brando",
+            "nombre": "Dio Brando",
             "fechaNacimiento": "03/04/1924",
             "biografia": "Marlon Brando fue un influyente actor estadounidense...",
             "imagen": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Marlon_Brando_publicity_for_One-Eyed_Jacks.png/270px-Marlon_Brando_publicity_for_One-Eyed_Jacks.png"

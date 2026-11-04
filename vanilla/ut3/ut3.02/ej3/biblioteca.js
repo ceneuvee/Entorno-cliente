@@ -1,59 +1,38 @@
 "use strict";
 
+const calcularLetraDNI = (numero) => {
+
+  const letras = "TRWAGMYFPDXBNJZSQVHLCKE";
+
+  if (!Number.isInteger(numero) || numero < 0 || numero > 99999999) {
+    console.log("El DNI debe ser un número entero entre 0 y 99999999.");
+  }
+
+  return letras[numero % 23];
+
+}
+
 const pedirDNI = () => {
 
-let numerosDNI = [];
-let intervalo1 = setInterval(()=>{
+    let resultado = ""
 
-let numeroAux = pedirNumero();
+    let i1 = setInterval(()=>{
 
-if (numeroAux === "-1"){
+        let numero = prompt("numero");
 
-    clearInterval(intervalo1);
+        if (numero != -1 && !isNaN(numero)){
 
-    let letras = "";
+            resultado += calcularLetraDNI(Number(numero));
 
-    for (let i=0;i<numerosDNI.length;i++){
+        } else if (numero == -1) {
 
-        letras += calcularLetrasDNI(numerosDNI[i]);
+            clearInterval(i1);
+            console.log(resultado);
 
-    }
+        }
 
-    //console.log(letras);
-
-} else if (comprobarNumero(numeroAux)) {
-
-    numerosDNI[numerosDNI.length] = numeroAux;
+    },5000)
 
 }
 
-}
-,1000)
-
-return numerosDNI;
-
-}
-
-const calcularLetrasDNI = (dni) => {
-
-    let restoDNI = parseInt(dni)%23;
-
-    let letras = `TRWAGMYFPDXBNJZSQVHLCKE`;
-
-    return letras[restoDNI];
-
-} 
-
-const pedirNumero = () => {
-
-    return prompt(`Dime un numero`);
-
-}
-
-const comprobarNumero = (numero) => {
-
-    return !isNaN(numero) && numero >= 0;
-
-}
-
-export {calcularLetrasDNI, pedirDNI};
+export {pedirDNI};
