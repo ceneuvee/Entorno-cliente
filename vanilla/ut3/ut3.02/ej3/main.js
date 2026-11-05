@@ -1,5 +1,5 @@
 "use strict";
 
-import { pedirDNI,calcularLetraDNI } from "./biblioteca.js";
+import { pedirDNI} from "./biblioteca.js";
 
-pedirDNI();
+pedirDNI(); 
