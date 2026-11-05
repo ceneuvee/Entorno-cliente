@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import datos from "./peliculas.json";
-import Pelicula from "./Pelicula.jsx";
+import ListaPeliculas from "./ListaPeliculas.jsx";
 import { Boton } from "../u3.08/Boton.jsx";
 
 const Peliculas = () => {
@@ -58,6 +58,22 @@ const Peliculas = () => {
 
     }
 
+    const quitarPelicula = (pelicula) => {
+
+        setLista(
+
+            lista.filter((v,i)=>{
+
+                return v.nombre!=pelicula;
+
+            })
+
+        )
+
+    }
+
+    console.log(datos.peliculas)
+
     return (
 
 
@@ -65,7 +81,7 @@ const Peliculas = () => {
 
             <div>
                 <Boton nombre="añadir" funcion={anadirPelicula}></Boton>
-                <Pelicula listaPeliculas={lista} />
+                <ListaPeliculas listaPeliculas={lista} quitarPelicula={quitarPelicula} />
 
             </div>
 
