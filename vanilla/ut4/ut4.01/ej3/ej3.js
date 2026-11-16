@@ -1,6 +1,6 @@
 'use strict'
 
-import { toCani } from "../../ut3/ut3.02/ej1/biblioteca.js";
+import { toCani } from "../../../ut3/ut3.02/ej1/biblioteca.js";
 
 import { quijoteFrases } from "./quijoteFrases.js"
 
