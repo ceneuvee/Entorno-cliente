@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" type="text/css" href="./css/almacen.css" />
+    <title>Logística - Gestión de Pedidos</title>
+  </head>
+  <body>
+    <div id="almacen">
+      <h1>Control de Almacén</h1>
+      <div id="controles">
+        <input type="text" id="cliente" placeholder="Empresa cliente" />
+        <input type="number" id="unidades" placeholder="Unidades" />
+        <input type="button" value="Crear Pedido" id="btnCrear" />
+        <input type="button" value="Cargar Lote JSON" id="btnLote" />
+        <input type="button" value="Mostrar Retenidos" id="btnMostrar" />
+      </div>
+      <div id="zonas">
+        <div id="preparacion">
+          <h1>En Preparación</h1>
+        </div>
+        <div id="enviados">
+          <h1>Enviados</h1>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
