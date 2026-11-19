@@ -15,6 +15,7 @@ const resolverTicket = (ticket) => {
 const urgente = (ticket) => {
 
     ticket.classList.toggle("urgente");
+    let id = crypto.randomUUID();
 
 }
 
