@@ -7,7 +7,7 @@ const crearTablas = (n) => {
 
     for (let i=0;i<n;i++){
 
-        let textoFila = `<tr>`
+        let textoFila = `<tr>`;
 
         for (let j=0;j<n;j++){
 
@@ -51,7 +51,6 @@ setTimeout(()=>{
     })
 
 },2000)
-
 
 const esPrimo = (n) => {
 
