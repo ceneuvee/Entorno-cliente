@@ -1,0 +1,93 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #eef2f6;
+  margin: 0;
+  padding: 20px;
+}
+
+#almacen {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+  color: #0f172a;
+}
+
+#controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  background-color: #ffffff;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+#controles input[type="text"],
+#controles input[type="number"] {
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+}
+
+#zonas {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+#preparacion,
+#enviados {
+  flex: 1;
+  background-color: #ffffff;
+  padding: 15px;
+  border-radius: 8px;
+  min-height: 400px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Tarjeta de pedido */
+.pedido {
+  background-color: #fef9c3;
+  border-left: 5px solid #eab308;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.pedido p {
+  margin: 4px 0;
+}
+
+/* Clases dinámicas para JS */
+.enviado {
+  background-color: #d1fae5;
+  border-left-color: #059669;
+}
+
+.oculto {
+  display: none;
+}
+
+input[type="button"] {
+  padding: 7px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  background-color: #0284c7;
+  color: white;
+  margin-top: 8px;
+  margin-right: 5px;
+}
+
+input[type="button"]:hover {
+  opacity: 0.9;
+}

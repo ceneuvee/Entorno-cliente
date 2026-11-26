@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" type="text/css" href="./styles.css" />
+    <title>Soporte IT - Gestión de Incidencias</title>
+  </head>
+  <body>
+    <div id="panel">
+      <h1>Centro de Soporte Técnico</h1>
+      <p id="formulario">
+        <input type="text" id="empleado" placeholder="Nombre del empleado" />
+        <textarea id="incidencia" cols="40" rows="4" placeholder="Describe el fallo..."></textarea>
+        <input type="button" value="Registrar Ticket" class="btn-registrar" />
+        <input type="button" value="Filtrar Urgentes" class="btn-urgentes" />
+      </p>
+      <div id="tablero">
+        <div id="abiertos">
+          <h1>Tickets Abiertos</h1>
+          <div class="ticket">
+            <h3>Prueba: Admin</h3>
+            <p>El servidor no responde</p>
+          </div>
+        </div>
+        <div id="resueltos">
+          <h1>Tickets Resueltos</h1>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
