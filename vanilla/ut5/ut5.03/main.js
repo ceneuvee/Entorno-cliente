@@ -1,6 +1,8 @@
 'use strict'
 
 let color = "white";
+let pintando = false;
+
 const divColores = document.getElementById("colores");
 divColores.addEventListener("change",(e)=>{
 
@@ -29,14 +31,45 @@ for (let i=0;i<100;i++){
 }
 
 document.body.appendChild(tabla);
-tabla.classList.add("tabla")
+tabla.classList.add("tabla");
+
+tabla.addEventListener(`mousedown`, (e)=>{
+
+    pintando=true;
+
+})
+
+tabla.addEventListener(`mouseup`, (e)=>{
+
+    pintando=false;
+
+})
 
 tabla.addEventListener(`mouseover`,(e)=>{
+    if (e.target.tagName === "TD" && pintando){
 
-    if (e.target === "td"){
+        e.target.style.backgroundColor = color;
 
-        tabla.getElementsByTagName("td");
+    }
+
+},false);
+
+const btnBorrar = document.getElementById(`botonBorrar`);
+
+btnBorrar.addEventListener(`click`,(e)=>{
+
+    if (e.target.tagName === "p" ||
+         e.target.tagName === "DIV"){
+
+        const celdas = document.getElementsByTagName("td");
+        Array.from(celdas).forEach((n)=>{
+
+            n.style.backgroundColor = "white";
+
+        })
 
     }
 
 })
+
+console.log(btnBorrar);

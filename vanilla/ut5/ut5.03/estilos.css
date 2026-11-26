@@ -48,3 +48,13 @@
 #rojo{
     background-color: red;
 }
+
+td {
+     width: 10px; 
+     height: 10px; 
+    }
+
+#botonBorrar{
+    border: 1px solid black;
+    width: 100px;
+}
