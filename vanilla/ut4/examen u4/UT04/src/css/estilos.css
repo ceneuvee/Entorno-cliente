@@ -1,4 +1,8 @@
 /* Tarjeta de evento */
+.oculto {
+  display: none;
+}
+
 .tarjeta-evento {
   border: 1px solid #ccc;
   padding: 15px;
