@@ -1,62 +1,118 @@
 'use strict'
 
 const pendientes = document.getElementById("pendientes");
-const ocupadas = document.getElementById("acabadas");
-let nTareas = 0;
+const acabadas = document.getElementById("acabadas");
+let contadorTareas = 0;
 
-export const borrarTarea = (idTarea) => {
+const eliminarPrevio = () => {
+
+    while (pendientes.firstChild){
+    pendientes.removeChild(pendientes.firstChild);
+        }
+
+    while (acabadas.firstChild){
+    acabadas.removeChild(acabadas.firstChild);
+        }
+
+}
+
+const mostrarTareas = () => {
+
+    const tareas = document.getElementsByClassName("tarea");
+    const arrayTareas = Array.from(tareas);
+    arrayTareas.forEach((tarea)=>{
+
+        tarea.classList.remove("oculto");
+
+    })
+
+}
+
+const archivarTarea = (idTarea) => {
+
+    const tarea = document.getElementById(idTarea);
+    tarea.classList.add("oculto");
+
+}
+
+const borrarTarea = (idTarea) => {
 
     const tarea = document.getElementById(idTarea);
     tarea.remove();
 
 }
 
-export const volverTarea = (idTarea) => {
+const volverTarea = (idTarea) => {
 
     const tarea = document.getElementById(idTarea);
     pendientes.appendChild(tarea);
-    tarea.className = "tarea";
-    tarea.querySelector(".botones").innerHTML = `
-    <input type="button" value="Borrar" class="del" onclick="borrarTarea('${idTarea}')"/>
-    <input type="button" value="Acabar" class="end" onclick="acabarTarea('${idTarea}')"/>
-    `
+    tarea.classList.remove("acabada");
 
+    //botones
+    const botonera = tarea.getElementsByClassName("botones")[0];
+    botonera.innerHTML = `
+        <input type="button" value="Borrar" class="del" />
+        <input type="button" value="Acabar" class="end" />
+    `;
+
+    const botones = botonera.getElementsByTagName("input");
+    botones[0].addEventListener("click", ()=>{borrarTarea(idTarea)},false);
+    botones[1].addEventListener("click", ()=>{acabarTarea(idTarea)},false);
 }
 
-export const acabarTarea = (idTarea) => {
+const acabarTarea = (idTarea) => {
 
     const tarea = document.getElementById(idTarea);
-    ocupadas.appendChild(tarea);
-    tarea.className = "acabada";
-    tarea.querySelector(".botones").innerHTML = `
-    <input type="button" value="Archivar" class="del" onclick="archivar('${idTarea}')" />
-    <input type="button" value="Volver" class="end" onclick="volverTarea('${idTarea}')"/>
-    `
+    acabadas.appendChild(tarea);
+    tarea.classList.add("acabada");
 
+    //botones
+    const botonera = tarea.getElementsByClassName("botones")[0];
+    botonera.innerHTML = `
+        <input type="button" value="Volver" class="del" />
+        <input type="button" value="Archivar" class="end" />
+    `;
+
+    const botones = botonera.getElementsByTagName("input");
+    botones[0].addEventListener("click", ()=>{volverTarea(idTarea)},false);
+    botones[1].addEventListener("click", ()=>{archivarTarea(idTarea)},false);
+
+    
 }
 
-export const anadirTarea = () => {
+const anadirTarea = () => {
 
-    const area = document.getElementById("area1");
-    if (area.value===""){
+    const area = document.getElementsByTagName("textarea")[0];
 
-        alert(`espabila`);
+    const idTarea = `tarea${contadorTareas}`;
+
+    if (area.value === ""){
+        
+        alert("espabila");
         return;
 
     }
 
-    pendientes.insertAdjacentHTML("beforeend", `
-        <div class="tarea" id="tarea${nTareas}">
+    pendientes.insertAdjacentHTML("beforeend",`
+        <div class="tarea" id="${idTarea}">
             <p>${area.value}</p>
             <p class="botones">
-              <input type="button" value="Borrar" class="del" onclick="borrarTarea('tarea${nTareas}')"/>
-              <input type="button" value="Acabar" class="end" onclick="acabarTarea('tarea${nTareas}')"/>
+              <input type="button" value="Borrar" class="del" />
+              <input type="button" value="Acabar" class="end" />
             </p>
           </div>
         `)
-    
-    area.value="";
-    nTareas++;
 
+    //Botón borrar tarea
+    const tarea = document.getElementById(idTarea);
+    const botones = tarea.getElementsByTagName("input");
+    botones[0].addEventListener("click", ()=>{borrarTarea(idTarea)},false);
+
+    //Botón acabar tarea
+    botones[1].addEventListener("click", ()=>{acabarTarea(idTarea)},false);
+
+    area.value="";
+    contadorTareas++;
 }
 
+export {anadirTarea, eliminarPrevio, mostrarTareas};

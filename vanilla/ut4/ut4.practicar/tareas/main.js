@@ -1,12 +1,14 @@
 'use strict'
 
-import { anadirTarea, borrarTarea, acabarTarea, volverTarea } from "./funciones.js"
+import { anadirTarea, eliminarPrevio, mostrarTareas } from "./funciones.js";
 
-const botonAnadir = document.getElementById("botonAnadir");
-const botonMostrar = document.getElementById("botonMostrar");
+const pendientes = document.getElementById("pendientes");
+const acabadas = document.getElementById("acabadas");
 
-window.borrarTarea = borrarTarea;
-window.acabarTarea = acabarTarea;
-window.volverTarea = volverTarea;
+eliminarPrevio();
 
-botonAnadir.onclick = () =>{anadirTarea()};
+const tareas = document.getElementById("tareas");
+const botones = tareas.getElementsByTagName("input");
+
+botones[0].addEventListener("click",()=>{anadirTarea()},false);
+botones[1].addEventListener("click",()=>{mostrarTareas()},false);
