@@ -1,0 +1,29 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f3f4f6; color: #1f2937; }
+#cabeceraPrincipal { background: #1e3a5f; color: #fff; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.panel-info { display: flex; gap: 1.5rem; }
+.panel-info p { margin: 0; background: rgba(255,255,255,.12); padding: .4rem .8rem; border-radius: 6px; }
+#panelControl { padding: 1rem 2rem; display: flex; flex-direction: column; gap: .8rem; }
+#formularioIncidencia, #botoneraAcciones { display: flex; gap: .5rem; flex-wrap: wrap; }
+input, select, button { font: inherit; padding: .45rem .8rem; border-radius: 6px; border: 1px solid #cbd5e1; }
+button { background: #1e3a5f; color: #fff; border: none; cursor: pointer; }
+button:hover { background: #2b5283; }
+.mensajes-usuario { min-height: 1.5rem; }
+.mensaje-aviso { background: #fef3c7; border-left: 4px solid #f59e0b; padding: .6rem 1rem; margin: 0; }
+.mensaje-error { background: #fee2e2; border-left: 4px solid #dc2626; padding: .6rem 1rem; margin: 0; font-weight: bold; }
+#tablero { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding: 0 2rem 2rem; }
+.columna h2 { border-bottom: 2px solid #1e3a5f; padding-bottom: .3rem; }
+.lista { display: flex; flex-direction: column; gap: .8rem; min-height: 4rem; }
+.tarjeta-incidencia { background: #fff; border-radius: 8px; padding: .8rem 1rem; box-shadow: 0 1px 3px rgba(0,0,0,.12); border-left: 6px solid #94a3b8; }
+.tarjeta-incidencia h3 { margin: 0 0 .4rem; }
+.tarjeta-incidencia p { margin: .2rem 0; }
+.prioridad-alta { border-left-color: #dc2626; }
+.prioridad-media { border-left-color: #f59e0b; }
+.prioridad-baja { border-left-color: #16a34a; }
+.resuelta { background: #dcfce7; }
+.resuelta h3 { text-decoration: line-through; }
+.botonera-tarjeta { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .6rem; }
+.botonera-tarjeta button { font-size: .85rem; padding: .3rem .6rem; }
+.etiqueta-copia { display: inline-block; background: #e0e7ff; color: #3730a3; font-size: .75rem; padding: .1rem .5rem; border-radius: 999px; }
+#piePagina { text-align: center; padding: 1rem; color: #64748b; }
+@media (max-width: 700px) { #tablero { grid-template-columns: 1fr; } }

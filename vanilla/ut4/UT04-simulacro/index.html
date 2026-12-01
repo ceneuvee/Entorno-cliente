@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UT04 Simulacro - TallerFix DAW — Gestor de Incidencias</title>
+    <link rel="stylesheet" href="./src/css/estilos.css" />
+  </head>
+  <body>
+    <header id="cabeceraPrincipal">
+      <h1>TallerFix DAW</h1>
+      <div id="panelResumen" class="panel-info">
+        <!-- Se rellenará dinámicamente mediante JS -->
+      </div>
+    </header>
+
+    <section id="panelControl">
+      <div id="formularioIncidencia">
+        <input type="text" placeholder="Describe la avería..." />
+        <select>
+          <option value="baja">Baja</option>
+          <option value="media">Media</option>
+          <option value="alta">Alta</option>
+        </select>
+        <button>Añadir Incidencia</button>
+      </div>
+      <div id="botoneraAcciones">
+        <button>Cargar Incidencias</button>
+        <button>Mostrar Archivadas</button>
+        <button>Analizar Nodos</button>
+      </div>
+      <div id="zonaMensajes" class="mensajes-usuario"></div>
+    </section>
+
+    <main id="tablero">
+      <section class="columna">
+        <h2>Pendientes</h2>
+        <div id="listaPendientes" class="lista">
+          <!-- Incidencias de prueba: deben eliminarse al cargar -->
+          <article class="tarjeta-incidencia">
+            <h3>Incidencia de prueba 1</h3>
+            <p>Esto no debería verse.</p>
+          </article>
+          texto suelto de prueba
+          <article class="tarjeta-incidencia">
+            <h3>Incidencia de prueba 2</h3>
+          </article>
+        </div>
+      </section>
+
+      <section class="columna">
+        <h2>Resueltas</h2>
+        <div id="listaResueltas" class="lista">
+          <article class="tarjeta-incidencia resuelta">
+            <h3>Incidencia de prueba 3</h3>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer id="piePagina">
+      <p>TallerFix DAW — Simulacro UT04 — Ciclo Formativo DAW</p>
+    </footer>
+
+    <script type="module" src="./src/principal.js"></script>
+  </body>
+</html>

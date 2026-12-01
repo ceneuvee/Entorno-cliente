@@ -37,7 +37,7 @@ const renderizarCatalogo = (arrayEventos=eventosIniciales, idContenedor) => {
             `)
 
             //Este nullis por que no funciona Juan Carlos?
-            /*evento.destacado===true ?? 
+            /*evento.destacado ?? 
             document.getElementById(`evento${numeroEventos}`).
             classList.add("destacado");*/
 
