@@ -17,6 +17,9 @@ button:hover { background: #2b5283; }
 .tarjeta-incidencia { background: #fff; border-radius: 8px; padding: .8rem 1rem; box-shadow: 0 1px 3px rgba(0,0,0,.12); border-left: 6px solid #94a3b8; }
 .tarjeta-incidencia h3 { margin: 0 0 .4rem; }
 .tarjeta-incidencia p { margin: .2rem 0; }
+.oculto{
+    display: none;
+}
 .prioridad-alta { border-left-color: #dc2626; }
 .prioridad-media { border-left-color: #f59e0b; }
 .prioridad-baja { border-left-color: #16a34a; }
