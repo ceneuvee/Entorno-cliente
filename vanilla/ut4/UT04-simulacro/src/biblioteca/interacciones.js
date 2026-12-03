@@ -27,3 +27,39 @@ const archivarIncidencia = (idIncidencia) => {
     console.log(`Incidencia con ID=${idIncidencia} archivada`);
 
 }
+
+const moverIncidencia = (idIncidencia, direccion) => {
+
+    const incidencia = document.getElementById(idIncidencia);
+
+        const padre = incidencia.parentNode;
+        const hermanoA = incidencia.previousElementSibling;
+        const hermanoP = incidencia.nextElementSibling;
+
+        if (direccion==="arriba"){
+            
+            if (hermanoA===null){
+                const mensajes = document.getElementById("zonaMensajes");
+                mensajes.insertAdjacentHTML("beforeend",
+                `Ese elemento ya es el primero`);
+                return;
+            }
+
+            padre.insertBefore(incidencia, hermanoA);
+
+        } else if (direccion==="abajo"){
+            
+            if (hermanoP==null){
+                const mensajes = document.getElementById("zonaMensajes");
+                mensajes.insertAdjacentHTML("beforeend",
+                `Ese elemento ya es el último`);
+                return
+            }
+
+            padre.insertBefore(hermanoP,incidencia);
+
+            }
+
+        }
+
+export {conmutarEstado, archivarIncidencia, moverIncidencia};

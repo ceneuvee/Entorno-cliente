@@ -7,4 +7,11 @@ import { incidenciasIniciales } from "./data/incidencias.js";
 const botonera = document.getElementById("botoneraAcciones");
 const botones = botonera.getElementsByTagName("button");
 
-botones[0].addEventListener("click", ()=>{pintarTablero(incidenciasIniciales),false})
+botonera.addEventListener("click", 
+    (evento)=>{
+        if (evento.target===botones[0]){
+            pintarTablero(incidenciasIniciales);
+        } else if (evento.target===botones[1]){
+            mostrarArchivadas();
+        }
+    },false);

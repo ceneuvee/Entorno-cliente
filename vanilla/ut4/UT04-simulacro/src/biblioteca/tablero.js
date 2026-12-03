@@ -1,6 +1,7 @@
 'use strict'
 
 import { incidenciasIniciales } from "../data/incidencias.js";
+import { archivarIncidencia, conmutarEstado, moverIncidencia } from "./interacciones.js";
 
 const listaPendientes = document.getElementById("listaPendientes");
 const listaResueltas = document.getElementById("listaResueltas");
@@ -54,7 +55,7 @@ const crearTarjeta = (incidencia) => {
     articulo.appendChild(parrafo);
 
     articulo.classList.add("tarjeta-incidencia");
-    articulo.setAttribute("data-id",incidencia.id);
+    articulo.setAttribute("id",incidencia.id);
     
     articulo.appendChild(crearListaUl(incidencia.tareas));
 
@@ -94,7 +95,19 @@ const crearTarjeta = (incidencia) => {
 
     articulo.appendChild(botonera);
 
-    ////////////////////////////
+    /////////////Eventos de los botones///////////////
+
+    botonera.addEventListener("click", (evento)=>{
+        if (evento.target === resolver){
+            conmutarEstado(incidencia.id);
+        } else if (evento.target === archivar){
+            archivarIncidencia(incidencia.id);
+        } else if (evento.target === arriba){
+            moverIncidencia(incidencia.id, "arriba");
+        } else if (evento.target === abajo){
+            moverIncidencia(incidencia.id, "abajo");
+        }
+    },false);
 
     //devuelve article
 
